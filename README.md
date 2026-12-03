@@ -1,94 +1,48 @@
-<div align="center">
+# Graduation-project
 
-![Banner](./banner.svg)
+![项目横幅](assets/banner.svg)
 
-<!-- 技术栈徽章：可自由增删，去 shields.io 可视化生成更多 -->
-![Python](https://img.shields.io/badge/Python-3.10+-3776AB?style=for-the-badge&logo=python&logoColor=white)
-![Biopython](https://img.shields.io/badge/Biopython-1.8x-4B8BBE?style=for-the-badge&logo=python&logoColor=white)
-![PyTorch](https://img.shields.io/badge/PyTorch-EE4C2C?style=for-the-badge&logo=pytorch&logoColor=white)
-![Jupyter](https://img.shields.io/badge/Jupyter-F37626?style=for-the-badge&logo=jupyter&logoColor=white)
+SLE / cfRNA 毕业设计的学习、分析实践与工作记录。这里按用途整理已有资料，通用知识笔记另见 [learning-notes](https://github.com/l15998118745/learning-notes)（访问需具备相应权限）。
 
-<br/>
+## 从这里开始
 
-![License](https://img.shields.io/badge/License-MIT-green?style=flat-square)
-![Status](https://img.shields.io/badge/Status-进行中-orange?style=flat-square)
-![Last Update](https://img.shields.io/badge/更新-2026.10-blue?style=flat-square)
+- 查看完整分析叙述：[11.24 去重后 QC、PCA 与差异分析报告](reports/analysis/11.24%20%E5%8E%BB%E9%87%8D%E5%90%8EQC_PCA_%E5%B7%AE%E5%BC%82%E5%88%86%E6%9E%90%E5%85%A8%E6%B5%81%E7%A8%8B%E6%8A%A5%E5%91%8A.md)。
+- 了解项目背景：[课题记录与指导](project/README.md)。
+- 查找配套代码：[分析流程与脚本快照](workflows/README.md)。
+- 查看阶段汇报：[工作进展 11.13](reports/presentations/%E5%B7%A5%E4%BD%9C%E8%BF%9B%E5%B1%9511.13.pptx)。
 
-</div>
+## 目录导航
 
----
+| 目录 | 用途 |
+| --- | --- |
+| [`notes/`：基础与方法笔记](notes/README.md) | Markdown、Linux / GTF、Docker / 集群 / VS Code、生物信息学入门及 PCA。 |
+| [`exercises/`：练习与配套文件](exercises/README.md) | Linux Bash 作业与原有输出示例，按原日期成组保存。 |
+| [`project/`：课题记录与指导](project/README.md) | SLE 项目启动记录、样本批次信息及导师建议。 |
+| [`workflows/`：分析流程与脚本快照](workflows/README.md) | 按质控与 PCA → 差异表达 → 功能富集归类，保留原日期与配套文件。 |
+| [`reports/`：分析报告与汇报](reports/README.md) | 11.24 全流程报告和 11.13 工作进展幻灯片。 |
+| [`archive/`：历史归档](archive/README.md) | 原来标记“可能有误”的 baseline-only 脚本及其原有缓存文件。 |
+| [`assets/`：展示资源](assets/README.md) | README 使用的横幅。 |
 
-## 📖 项目简介
+## 分析资料顺序
 
-> 本仓库记录毕业设计期间对**生物信息学（Bioinformatics）**核心知识的学习笔记与配套代码实践。
+1. `project/records/`：项目启动、数据概况、批次信息与课题建议。
+2. `workflows/01-qc-pca/`：11.05 质控、TPM 处理与 PCA。
+3. `workflows/02-differential-expression/`：11.08 数据清洗及 DESeq2。
+4. `workflows/03-functional-enrichment/`：11.09 GO / KEGG 富集、绘图与报告脚本。
+5. `reports/`：阶段汇报及 11.24 全流程总结。
 
-## 🗂️ 目录结构
+日期代表历史学习或分析阶段；较早脚本不能直接视作 11.24 报告的完整实现。标记“可能有误”的 11.10 baseline-only 版本见 [历史归档](archive/README.md)。
 
-```
-.
-├── README.md          # 项目说明（本文件）
-├── notes/             # 学习笔记
-├── code/              # 代码实践
-│   ├── 01-sequence/   # 序列处理
-│   ├── 02-alignment/  # 序列比对
-│   └── 03-ml/         # 机器学习应用
-└── data/              # 示例数据
-```
+## 运行与资料边界
 
-## 🧬 知识路线图
+本仓库包含 R、Python、PowerShell 和 Bash 脚本快照，未包含完整输入数据、metadata、原分析工程及统一依赖清单。按对应笔记和脚本说明在原工作环境核对路径与依赖后使用。此次整理保留脚本正文、同组文件及历史缓存，不宣称分析已复现。原报告中的本地磁盘文件已改为注明“本仓库未收录”的路径说明。
 
-```mermaid
-graph LR
-    A["🧪 分子生物学基础"] --> B["🧬 序列分析"]
-    B --> C["🔍 序列比对<br/>BLAST / MAFFT"]
-    C --> D["🧠 机器学习<br/>深度学习"]
-    D --> E["📊 结果可视化"]
+## 后续维护
 
-    style A fill:#4CAF50,color:#fff
-    style B fill:#2196F3,color:#fff
-    style C fill:#9C27B0,color:#fff
-    style D fill:#FF5722,color:#fff
-    style E fill:#FF9800,color:#fff
-```
+- 学习笔记放 `notes/`，练习及示例输出放 `exercises/`。
+- 项目记录放 `project/records/`，完整分析报告与幻灯片放 `reports/`。
+- 脚本与其使用说明成组放 `workflows/`，历史或待核验版本放 `archive/` 并写明状态。
+- 大体积原始数据留在数据存储中，在文档记录位置和获取方法；本仓库不新增未经处理的凭据文件。
+- 日期文件名保留历史线索，新增资料后同步更新所属目录索引。
 
-## 🚀 快速开始
-
-```bash
-# 克隆仓库
-git clone https://github.com/你的用户名/你的仓库.git
-cd 你的仓库
-
-# 创建环境
-python -m venv .venv
-source .venv/bin/activate   # Windows 用 .venv\Scripts\activate
-
-# 安装依赖
-pip install -r requirements.txt
-```
-
-## 📝 学习笔记
-
-| 章节 | 主题 | 状态 |
-|------|------|------|
-| 01 | 中心法则与序列格式（FASTA / GenBank） | 🚧 进行中 |
-| 02 | 序列比对原理与实践 | ⬜ 待开始 |
-| 03 | 基因组注释 | ⬜ 待开始 |
-| 04 | 机器学习在生物信息中的应用 | ⬜ 待开始 |
-
-## 🛠️ 技术栈
-
-- **语言**：Python 3.10+
-- **生物信息工具**：Biopython、samtools
-- **机器学习**：PyTorch、scikit-learn
-- **可视化**：Matplotlib、seaborn
-
-## 📈 项目进展
-
-- [√] 搭建仓库结构与 README
-- [ ] 完成序列处理基础代码
-- [ ] 完成比对模块
-- [ ] 完成毕设主体实验
-
-## 📄 License
-
-本项目采用 [MIT License](LICENSE)。
+[文件迁移对照与缺失资料清单](docs/整理说明.md)

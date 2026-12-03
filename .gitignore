@@ -1,0 +1,16 @@
+# Python generated caches (existing historical cache remains archived)
+__pycache__/
+*.py[cod]
+
+# Local environments and editor state
+.venv/
+.Rhistory
+.RData
+.Ruserdata
+.DS_Store
+Thumbs.db
+
+# Local credentials
+.env
+.env.*
+!.env.example
